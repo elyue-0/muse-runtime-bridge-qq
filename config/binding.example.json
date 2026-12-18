@@ -1,0 +1,7 @@
+{
+  "_comment": "Shape only. The real guard/binding.json is generated per instance at finalize time with content pins; never hand-fill pins.",
+  "schema": "mrb-guard-binding/1",
+  "relation": "<RELATION_KEY_12_HEX>",
+  "relationId": "<FULL_64_HEX_RELATION_ID>",
+  "candidate": { "dir": "<INSTANCE_DIR>/candidate-<MANIFEST_PREFIX>", "manifestSha256": "<GENERATED>", "assets": 0 }
+}

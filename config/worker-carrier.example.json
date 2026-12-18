@@ -1,0 +1,7 @@
+{
+  "_comment": "Template only; finalize generates worker-carrier.json after pairing. Native chat addressing is held locally, never committed. bridge_worker_identity is snake_case (recovery-hook contract); binding watcher ids are the camelCase shape guard/launcher.mjs pins.",
+  "version": 1,
+  "kind": "muse-side-chat",
+  "native_chat": { "chat_id": "<SET_ME_NATIVE_CHAT_ID>" },
+  "bridge_worker_identity": { "session_id": "sess-<RELATION>", "window_id": "win-<RELATION>", "worker_id": "worker-<RELATION>" }
+}

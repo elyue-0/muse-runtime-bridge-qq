@@ -1,0 +1,8 @@
+{
+  "_comment": "Template only; provision install creates this empty record (no active relation). pair-confirm creates relations[<key>] with label/app_id/owner_openid/credentials_env/relation_id/config and activates the first relation.",
+  "version": 1,
+  "active": null,
+  "relations": {},
+  "history": [],
+  "pairing": null
+}

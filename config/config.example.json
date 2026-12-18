@@ -1,0 +1,46 @@
+{
+  "_comment": "Template only, mirroring the formal profile values for illustration; mode stays unauthorized and deadlineWall 0, so this file grants nothing. pair-confirm generates the real relation config only on the explicit --days/--profile act (minimal|trial|formal, no default profile). Provisioning alone creates no relation and grants no authorization, tenure, or quota. Quotas are daily (Asia/Shanghai) guardrails.",
+  "runDir": "<INSTANCE_DIR>/runs/<RELATION>",
+  "autoTyping": false,
+  "mode": "unauthorized",
+  "deadlineWall": 0,
+  "authorizationId": null,
+  "quotas": {
+    "inbound": 2000,
+    "passive": 2000,
+    "proactive": 100,
+    "ack": 500,
+    "upload": 200,
+    "management": 100
+  },
+  "ownerOpenId": "<OWNER_OPENID_UNDER_YOUR_BOT>",
+  "appId": "<YOUR_QQ_BOT_APPID>",
+  "credentialsEnvPath": "<INSTANCE_DIR>/creds/cred.env",
+  "systemdUnit": "mrb-host-<RELATION>.service",
+  "workerIdentity": {
+    "window_id": "win-<RELATION>",
+    "worker_id": "worker-<RELATION>",
+    "session_id": "sess-<RELATION>"
+  },
+  "scope": [
+    "text",
+    "markdown",
+    "interaction",
+    "typing",
+    "media-image",
+    "media-voice",
+    "media-video",
+    "media-file",
+    "quote",
+    "recall",
+    "card",
+    "stream",
+    "material-image",
+    "material-list",
+    "material-delete",
+    "menu",
+    "panel",
+    "user-info"
+  ],
+  "_profile_example": "formal"
+}
