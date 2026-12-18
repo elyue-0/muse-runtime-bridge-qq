@@ -1,0 +1,22 @@
+# Never commit filled/runtime state
+binding.json
+config.json
+deployment.json
+worker-carrier.json
+provision-state.json
+*.env
+!*.env.example
+creds/
+runs/
+exchange/
+*.log
+*.db
+*.zip
+*.tar.gz
+__pycache__/
+node_modules/
+AUTHORIZATION-STATE.json
+*.provision-staging/
+public-verification.txt
+qr-presentation/
+qr-gen-*.png

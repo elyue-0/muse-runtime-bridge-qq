@@ -1,0 +1,15 @@
+{
+  "description": "Reliable single-owner QQ private communication bridge for Muse users (Linux + systemd + Muse native carrier)",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "name": "mrb-qq-private-bridge",
+  "private": true,
+  "scripts": {
+    "test": "node test/run-tests.mjs && node test/int-f01-01.mjs && node test/must-fix.test.mjs && node test/qr-scan.test.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "type": "module",
+  "version": "0.2.0"
+}
