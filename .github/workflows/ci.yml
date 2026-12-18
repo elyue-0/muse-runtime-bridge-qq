@@ -1,0 +1,23 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: test (output captured, withheld until scan passes)
+        run: |
+          status=0
+          npm test > /tmp/npm-test-raw.txt 2>&1 || status=$?
+          sed -E "s#${GITHUB_WORKSPACE:-$PWD}#<workspace>#g; s#/tmp/[A-Za-z0-9._-]+#<tmp>#g; s#/home/[a-z][^ /]*#<home>#g" \
+            /tmp/npm-test-raw.txt > public-verification.txt
+          echo "NPM_TEST_STATUS=$status" >> "$GITHUB_ENV"
+          echo "npm test exit status: $status (output withheld until scan passes)"
+      - name: sensitive-pattern scan (FILE-LIST + public output)
+        run: bash scripts/ci-scan.sh FILE-LIST.txt public-verification.txt
+      - name: public verification summary + test status
+        run: |
+          grep -E 'PASS$|FAIL' public-verification.txt | tail -20 || true
+          exit "${NPM_TEST_STATUS:-1}"
